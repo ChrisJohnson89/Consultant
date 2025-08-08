@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mild Vision</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.waves.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+    }
+    #hero {
+      position: relative;
+      z-index: 1;
+    }
+    #vanta-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    #hero-content {
+      position: relative;
+      z-index: 10;
+    }
+    .floating-cta {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #2563eb;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: background 0.2s;
+    }
+    .floating-cta:hover {
+      background: #1d4ed8;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-inter">
+  <a href="#contact" class="floating-cta">Book a Call</a>
+  <header class="flex justify-between items-center px-6 py-4 bg-gray-800 fixed top-0 w-full z-50">
+    <h1 class="text-xl font-bold">Mild Vision</h1>
+    <nav class="space-x-4">
+      <a href="#hero" class="hover:underline">Home</a>
+      <a href="#about" class="hover:underline">About</a>
+      <a href="#services" class="hover:underline">Services</a>
+      <a href="#analyzer" class="hover:underline">Log Analyzer</a>
+      <a href="#contact" class="hover:underline">Contact</a>
+    </nav>
+  </header>
+  <section id="hero" class="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-24">
+    <div id="vanta-bg"></div>
+    <div id="hero-content" data-aos="fade-up">
+      <h2 class="text-4xl font-bold mb-4">Get your devs the help they deserve</h2>
+      <p class="text-lg text-gray-300 mb-8">Cloud & server consulting for businesses and the developers behind them.</p>
+      <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg font-semibold transition">Start a Conversation</a>
+    </div>
+  </section>
+  <section id="about" class="max-w-4xl mx-auto px-6 py-20" data-aos="fade-up">
+    <h2 class="text-3xl font-bold mb-4">About</h2>
+    <p class="text-gray-300">Mild Vision Solutions is built on years of experience in real-world infrastructure troubleshooting, performance optimization, and DevOps strategy. Whether it's untangling complex Magento issues, scaling on AWS, or tuning databases for peak performance — we bring clarity and confidence to your backend stack.</p>
+  </section>
+  <section id="services" class="max-w-5xl mx-auto px-6 py-20" data-aos="fade-up">
+    <h2 class="text-3xl font-bold mb-6">Services</h2>
+    <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 text-gray-100">
+      <li class="bg-gray-800 p-6 rounded shadow">MySQL & MariaDB Tuning</li>
+      <li class="bg-gray-800 p-6 rounded shadow">Redis & Cache Optimization</li>
+      <li class="bg-gray-800 p-6 rounded shadow">Magento Performance Tuning</li>
+      <li class="bg-gray-800 p-6 rounded shadow">AWS Infra Guidance (AWS SA-C03 Certified)</li>
+      <li class="bg-gray-800 p-6 rounded shadow">Backups & Disaster Recovery Planning</li>
+      <li class="bg-gray-800 p-6 rounded shadow">ElasticSearch/OpenSearch Tuning</li>
+      <li class="bg-gray-800 p-6 rounded shadow">Dev & DevOps Support</li>
+    </ul>
+  </section>
+  <section id="analyzer" class="max-w-4xl mx-auto px-6 py-20" data-aos="fade-up">
+    <h2 class="text-3xl font-bold mb-6">Try Our AI Log Analyzer</h2>
+    <p class="text-gray-300 mb-4">Paste any error log or stack trace below and get a basic analysis. If you'd like a deeper fix, we're here to help.</p>
+    <textarea id="logInput" rows="10" placeholder="Paste your logs here..." class="w-full p-4 bg-gray-800 border border-gray-700 rounded text-sm text-white"></textarea>
+    <button onclick="analyzeLog()" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded">Analyze</button>
+    <div id="logResult" class="mt-6 text-gray-200"></div>
+    <div id="helpCta" class="hidden mt-4 bg-gray-800 border border-gray-700 p-4 rounded text-sm text-white">
+      <p class="mb-2">Looks like you’ve got a serious issue. Want expert help fixing it?</p>
+      <a href="#contact" class="inline-block bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded">Talk to Us</a>
+    </div>
+  </section>
+  <section id="contact" class="max-w-4xl mx-auto px-6 py-20" data-aos="fade-up">
+    <h2 class="text-3xl font-bold mb-6">Contact</h2>
+    <form class="grid gap-4">
+      <input type="text" placeholder="Your Name" class="p-3 bg-gray-800 border border-gray-700 rounded" required>
+      <input type="email" placeholder="Your Email" class="p-3 bg-gray-800 border border-gray-700 rounded" required>
+      <textarea placeholder="How can we help you?" rows="6" class="p-3 bg-gray-800 border border-gray-700 rounded" required></textarea>
+      <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded font-semibold">Send Message</button>
+    </form>
+  </section>
+  <script>
+    VANTA.WAVES({
+      el: "#vanta-bg",
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.0,
+      scaleMobile: 1.0,
+      color: 0x1c64f2,
+      shininess: 50.0,
+      waveHeight: 20.0,
+      waveSpeed: 0.5,
+      zoom: 1.0,
+      backgroundColor: 0x111827
+    });
+    AOS.init();
+    function analyzeLog() {
+      const log = document.getElementById('logInput').value.toLowerCase();
+      const result = document.getElementById('logResult');
+      const cta = document.getElementById('helpCta');
+      if (!log.trim()) {
+        result.textContent = 'Please paste your logs above.';
+        return;
+      }
+      let summary = 'AI Summary: ';
+      if (log.includes('redis')) {
+        summary += 'Looks like a Redis-related error. Might be related to memory limits or missing socket config.';
+      } else if (log.includes('mysql') || log.includes('lock wait timeout')) {
+        summary += 'MySQL performance issue or deadlock. Consider reviewing queries and indexes.';
+      } else if (log.includes('elasticsearch')) {
+        summary += 'Elasticsearch error — possibly too many shards, auth issue, or index config problem.';
+      } else {
+        summary += 'We couldn’t match a known error, but we can still help.';
+      }
+      result.textContent = summary;
+      cta.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
